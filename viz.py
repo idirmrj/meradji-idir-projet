@@ -82,17 +82,22 @@ def make_dashboard(pays: str, debut: int = 1990, fin: int = 2025) -> str:
     try:
         fig = figure_dashboard(pays, debut, fin)
 
-        # on sauvegarde en html, plotly chargé en ligne pour garder un fichier léger
+        # on sauvegarde en html, plotly charge en ligne pour garder un fichier leger
         os.makedirs(os.path.dirname(SORTIE_HTML), exist_ok=True)
         fig.write_html(SORTIE_HTML, include_plotlyjs="cdn")
 
-        # petit résumé chiffré pour que l'agent ait quelque chose à dire
+        # on renvoie les vrais chiffres une annee sur 10 plus la derniere
+        # sinon le llm decrit le graphique en inventant les valeurs
         d = charger(pays, debut, fin)
-        d = d[d["country"] == pays].dropna(subset=["co2"])
-        premier, dernier = d.iloc[0], d.iloc[-1]
-        return (f"Dashboard enregistré dans {SORTIE_HTML} (3 graphiques sources, par habitant, part mondiale). "
-                f"{pays} {premier['co2']:.1f} Mt en {int(premier['year'])}, "
-                f"{dernier['co2']:.1f} Mt en {int(dernier['year'])}.")
+        d_pays = d[d["country"] == pays].dropna(subset=["co2"])
+        monde = d[d["country"] == "World"].set_index("year")["co2"]
+        derniere = d_pays["year"].max()
+        resume = ""
+        for _, l in d_pays[(d_pays["year"] % 10 == 0) | (d_pays["year"] == derniere)].iterrows():
+            part = l["co2"] / monde[l["year"]] * 100
+            resume += f"\n- {int(l['year'])} : {l['co2']:.0f} Mt, {l['co2_per_capita']:.2f} t/hab, {part:.0f} % du mondial"
+        return (f"Dashboard enregistré dans {SORTIE_HTML} (3 graphiques : sources, par habitant, part mondiale). "
+                f"Chiffres réels pour {pays}, à citer tels quels :{resume}")
     except Exception as e:
         # on renvoie l'erreur en texte, l'agent la lira au lieu de planter
         return f"Erreur dans make_dashboard : {e}"

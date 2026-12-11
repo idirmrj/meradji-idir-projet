@@ -45,7 +45,10 @@ Utilisateur visé : un enseignant de lycée qui prépare un cours sur le climat 
 
 **Chemin d'une question :** Streamlit envoie la question à `run_agent` ; l'agent envoie la question et la fiche des tools au LLM (Ollama) ; le LLM choisit un tool ; si c'est un tool MCP, le client l'appelle sur le serveur en JSON-RPC par stdio, le serveur interroge DuckDB et renvoie une chaîne ; le LLM rédige la réponse à partir de ce résultat ; si un graphique est demandé, `make_dashboard` est appelé localement et Streamlit affiche la figure.
 
-**Modèle :** `qwen3:8b` via Ollama plutôt que `llama3.2`. C'est le modèle utilisé dans le cours d'Agentic AI ; il enchaîne mieux plusieurs appels de tools (question « compare puis détaille les sources ») et respecte mieux le format des arguments (liste de pays). Il est plus lent ; `llama3.2` reste possible en changeant `MODELE` dans `agent.py`.
+**Modèle :** `llama3.2` via Ollama, le modèle demandé par le cahier des charges. J'ai d'abord testé `qwen3:8b`,
+plus fiable pour enchaîner plusieurs tools, mais il ne tenait pas entièrement dans la mémoire de ma carte graphique
+(47 % CPU / 53 % GPU) : jusqu'à 63 minutes pour une seule question. `llama3.2` répond en moins de 10 secondes ;
+le system prompt et les docstrings des tools compensent sa plus faible capacité de raisonnement.
 
 ## 4. Installation
 
