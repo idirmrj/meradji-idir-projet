@@ -4,7 +4,7 @@ Assistant conversationnel qui répond en français à des questions sur les émi
 
 **Auteur :** Idir Meradji, M2 IIA, Université Paris 8
 
-** Lien vers git :** https://github.com/idirmrj/meradji-idir-projet.git
+**Lien vers le Git :** https://github.com/idirmrj/meradji-idir-projet.git
 
 ## 1. Jeu de données
 
