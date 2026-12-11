@@ -1,0 +1,14 @@
+# versions testées ensemble (python 3.11 à 3.13)
+mcp[cli]>=1.24,<2
+langchain-mcp-adapters==0.3.2
+langgraph>=1.0
+langchain-core>=1.0
+langchain-openai>=1.0
+duckdb>=1.1
+pandas>=2.2
+plotly>=5.24
+streamlit>=1.40
+requests>=2.31
+nest_asyncio
+ipykernel
+nbformat>=5.10
